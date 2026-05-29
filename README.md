@@ -1,19 +1,20 @@
-<!-- Projeto Desenvolvido na Data Science Academy -->
-# Previsão de Churn — Telecomunicações
+<!-- Project Developed at Data Science Academy -->
 
-Aplicação web integrada a Machine Learning via API REST para previsão de churn (cancelamento) de clientes de uma empresa de telecomunicações.
+# Churn Prediction — Telecommunications
 
-## Visão Geral
+Web application integrated with Machine Learning via REST API for predicting customer churn in a telecommunications company.
 
-O sistema utiliza um modelo de Gradient Boosting treinado no dataset Telco Customer Churn (Kaggle/IBM) para classificar clientes com alta probabilidade de cancelamento, permitindo ações preventivas de retenção.
+## Overview
 
-### Arquitetura
+The system uses a Gradient Boosting model trained on the Telco Customer Churn dataset (Kaggle/IBM) to classify customers with a high probability of cancellation, enabling preventive retention actions.
 
-```
+### Architecture
+
+```text
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Modelo ML │────>│  API REST   │<────│   App Web   │
+│   ML Model  │────>│  REST API   │<────│   Web App   │
 │ scikit-learn│     │   FastAPI   │     │  Streamlit  │
-│  (treino)   │     │  (predição) │     │ (interface) │
+│ (training)  │     │ (prediction)│     │ (interface) │
 └─────────────┘     └─────────────┘     └─────────────┘
      Docker              Docker              Docker
 
@@ -26,41 +27,41 @@ O sistema utiliza um modelo de Gradient Boosting treinado no dataset Telco Custo
          └─────── Docker Compose (dsaprojeto1) ───────┘
 ```
 
-O projeto segue uma arquitetura de camadas independentes, cada uma containerizada via Docker:
+The project follows an independent layered architecture, with each layer containerized using Docker:
 
-1. **Modelo ML** (`ml-model/`) — Treinamento e serialização do modelo
-2. **API REST** (`api/`) — FastAPI com endpoints de predição
-3. **App Web** (`webapp/`) — Interface Streamlit para interação com o modelo
-4. **Data Science** (`datascience/`) — Jupyter Notebook para EDA e modelagem
+1. **ML Model** (`ml-model/`) — Model training and serialization
+2. **REST API** (`api/`) — FastAPI with prediction endpoints
+3. **Web App** (`webapp/`) — Streamlit interface for interacting with the model
+4. **Data Science** (`datascience/`) — Jupyter Notebook for EDA and modeling
 
 ---
 
-## Como Reproduzir o Projeto
+## How to Reproduce the Project
 
-### Passo 1 — Pre-requisitos
+### Step 1 — Prerequisites
 
-Antes de comecar, certifique-se de ter instalado:
+Before getting started, make sure you have the following installed:
 
-| Requisito | Versao Minima | Verificação |
-|-----------|:------------:|-------------|
-| Docker | 24+ | `docker --version` |
-| Docker Compose | v2 | `docker compose version` |
-| RAM disponivel | 4 GB | — |
-| Portas livres | 8000, 8501 e 8888 | — |
+| Requirement    |    Minimum Version   | Verification             |
+| -------------- | :------------------: | ------------------------ |
+| Docker         |          24+         | `docker --version`       |
+| Docker Compose |          v2          | `docker compose version` |
+| Available RAM  |         4 GB         | —                        |
+| Free ports     | 8000, 8501, and 8888 | —                        |
 
-> **Nota:** No Windows, utilize o Docker Desktop com WSL2. No macOS, utilize o Docker Desktop. No Linux, instale o Docker Engine e o plugin Compose v2.
+> **Note:** On Windows, use Docker Desktop with WSL2. On macOS, use Docker Desktop. On Linux, install Docker Engine and the Compose v2 plugin.
 
-### Passo 2 — Acessar o Projeto
+### Step 2 — Access the Project
 
-Abra o terminal ou prompt de comando, navegue até a pasta com os arquivos:
+Open the terminal or command prompt and navigate to the project folder:
 
 ```bash
-cd caminho_pasta_projeto1
+cd project1_folder_path
 ```
 
-### Passo 3 — Configurar Variáveis de Ambiente (Opcional)
+### Step 3 — Configure Environment Variables (Optional)
 
-O arquivo `.env` contem os valores padrão e não precisa de alteração para execução local:
+The `.env` file contains default values and does not need to be changed for local execution:
 
 ```env
 MODEL_PATH=/app/models/churn_model.joblib
@@ -70,71 +71,71 @@ API_URL=http://api:8000
 LOG_LEVEL=INFO
 ```
 
-### Passo 4 — Verificar os Dados
+### Step 4 — Check the Data
 
-O dataset `WA_Fn-UseC_-Telco-Customer-Churn.csv` deve estar presente em `ml-model/data/raw/`. Ele já está incluído no projeto.
+The dataset `WA_Fn-UseC_-Telco-Customer-Churn.csv` must be available in `ml-model/data/raw/`. It is already included in the project.
 
-Caso precise baixá-lo novamente: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+If you need to download it again: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 
-### Passo 5 — Subir a Stack Completa
+### Step 5 — Start the Complete Stack
 
-Execute o comando abaixo na raiz do projeto (Lembre-se de abrir a janela do Docker Desktop):
+Run the command below from the project root folder. Remember to open Docker Desktop first:
 
 ```bash
 docker compose up --build -d
 ```
 
-O Docker Compose irá executar os quatro serviços:
+Docker Compose will run the four services:
 
-1. **ml-model** — Treina o modelo de ML e salva o artefato serializado (`churn_model.joblib`). Encerra após conclusão.
-2. **api** — Aguarda o modelo ser treinado, carrega o artefato e inicia a API REST na porta 8000. Executa health check automático.
-3. **webapp** — Aguarda a API estar saudável e inicia a aplicação Streamlit na porta 8501.
-4. **datascience** — Inicia o Jupyter Notebook na porta 8888 para EDA e modelagem interativa.
+1. **ml-model** — Trains the ML model and saves the serialized artifact (`churn_model.joblib`). It stops after completion.
+2. **api** — Waits for the model to be trained, loads the artifact, and starts the REST API on port 8000. It runs an automatic health check.
+3. **webapp** — Waits for the API to become healthy and starts the Streamlit application on port 8501.
+4. **datascience** — Starts Jupyter Notebook on port 8888 for EDA and interactive modeling.
 
-> **Tempo estimado do primeiro build:** 2-5 minutos (download das imagens Docker e instalação das dependências).
+> **Estimated time for the first build:** 2–5 minutes, depending on Docker image downloads and dependency installation.
 
-### Passo 6 — Verificar se os Servicos Estão Rodando
+### Step 6 — Check if the Services Are Running
 
-Em outro terminal, verifique o status dos containers:
+In another terminal, check the container status:
 
 ```bash
 docker compose ps -a
 ```
 
-Saída esperada:
+Expected output:
 
-```
+```text
 NAME           SERVICE       STATUS
-ml-model       ml-model      exited (0)      ← Encerrou apos treinar o modelo
+ml-model       ml-model      exited (0)      ← Finished after training the model
 api            api           running (healthy)
 webapp         webapp        running (healthy)
 datascience    datascience   running
 ```
 
-Você também pode verificar a saúde da API diretamente:
+You can also check the API health directly:
 
 ```bash
 curl http://localhost:8000/api/v1/health
 ```
 
-Resposta esperada:
+Expected response:
 
 ```json
 {"status": "healthy", "timestamp": "...", "model_loaded": true}
 ```
 
-### Passo 7 — Acessar a Aplicação
+### Step 7 — Access the Application
 
-| Servico | URL | Descrição |
-|---------|-----|-----------|
-| Jupyter Notebook | http://localhost:8888 | EDA e modelagem interativa |
-| App Web | http://localhost:8501 | Interface principal para o usuário |
-| Swagger (API) | http://localhost:8000/docs | Documentação interativa da API |
-| ReDoc (API) | http://localhost:8000/redoc | Documentação alternativa da API |
+| Service          | URL                         | Description                   |
+| ---------------- | --------------------------- | ----------------------------- |
+| Jupyter Notebook | http://localhost:8888       | EDA and interactive modeling  |
+| Web App          | http://localhost:8501       | Main user interface           |
+| Swagger (API)    | http://localhost:8000/docs  | Interactive API documentation |
+| ReDoc (API)      | http://localhost:8000/redoc | Alternative API documentation |
 
-### Passo 8 — Testar a API via Terminal (Opcional)
+### Step 8 — Test the API from the Terminal (Optional)
 
-Predição individual (sem usar a app web):
+Single prediction without using the web app:
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/predict \
@@ -162,130 +163,130 @@ curl -X POST http://localhost:8000/api/v1/predict \
   }'
 ```
 
-Informações do modelo:
+Model information:
 
 ```bash
 curl http://localhost:8000/api/v1/model/info
 ```
 
-### Passo 9 — Executar os Testes
+### Step 9 — Run the Tests
 
 ```bash
-# Testes do modelo ML
+# ML model tests
 docker compose run --rm ml-model pytest tests/ -v
 
-# Testes da API
+# API tests
 docker compose run --rm api pytest tests/ -v
 
-# Testes do webapp
+# Web app tests
 docker compose run --rm webapp pytest tests/ -v
 ```
 
-### Passo 10 — Encerrar os Serviços
+### Step 10 — Stop the Services
 
 ```bash
-# Parar todos os servicos
+# Stop all services
 docker compose down
 
-# Parar e remover volumes (remove o modelo treinado)
+# Stop and remove volumes (removes the trained model)
 docker compose down -v
 ```
 
 ---
 
-## Comandos Úteis
+## Useful Commands
 
 ```bash
-# Subir em modo detached (background)
+# Start in detached mode (background)
 docker compose up --build -d
 
-# Ver logs em tempo real
+# View real-time logs
 docker compose logs -f
 
-# Ver logs de um servico especifico
+# View logs from a specific service
 docker compose logs -f api
 
-# Rebuild de um servico especifico
+# Rebuild a specific service
 docker compose up --build api
 
-# Retreinar o modelo manualmente
+# Manually retrain the model
 docker compose run --rm ml-model python src/train.py
 ```
 
 ---
 
-## Endpoints da API
+## API Endpoints
 
-| Metodo | Endpoint | Descrição |
-|--------|----------|-----------|
-| POST | `/api/v1/predict` | Predição individual de churn |
-| POST | `/api/v1/predict/batch` | Predição em lote |
-| GET | `/api/v1/health` | Health check |
-| GET | `/api/v1/model/info` | Informacoes e metricas do modelo |
+| Method | Endpoint                | Description                   |
+| ------ | ----------------------- | ----------------------------- |
+| POST   | `/api/v1/predict`       | Single churn prediction       |
+| POST   | `/api/v1/predict/batch` | Batch prediction              |
+| GET    | `/api/v1/health`        | Health check                  |
+| GET    | `/api/v1/model/info`    | Model information and metrics |
 
-Documentação completa da API: [docs/07_documentacao_da_api.md](docs/documentacao_da_api.md)
+Full API documentation: [docs/07_documentacao_da_api.md](docs/documentacao_da_api.md)
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
-```
+```text
 projeto-ml-churn/
-├── docker-compose.yml           # Orquestração dos 4 servicos (dsaprojeto1)
-├── .env.example                 # Template de variaveis de ambiente
+├── docker-compose.yml           # Orchestration of the 4 services (dsaprojeto1)
+├── .env.example                 # Environment variable template
 ├── .gitignore
 ├── README.md
 │
-├── ml-model/                    # Camada 1: Modelo de Machine Learning
+├── ml-model/                    # Layer 1: Machine Learning Model
 │   ├── Dockerfile
 │   ├── requirements.txt
-│   ├── data/raw/                # Dados brutos
-│   ├── notebooks/               # EDA e modelagem
-│   ├── src/                     # Codigo-fonte (treino, avaliação)
-│   ├── models/                  # Artefatos serializados
-│   ├── tests/                   # Testes unitarios
-│   └── configs/                 # Configuracoes do modelo
+│   ├── data/raw/                # Raw data
+│   ├── notebooks/               # EDA and modeling
+│   ├── src/                     # Source code (training, evaluation)
+│   ├── models/                  # Serialized artifacts
+│   ├── tests/                   # Unit tests
+│   └── configs/                 # Model configurations
 │
-├── api/                         # Camada 2: API REST (FastAPI)
+├── api/                         # Layer 2: REST API (FastAPI)
 │   ├── Dockerfile
 │   ├── requirements.txt
-│   ├── app/                     # Codigo da aplicação
+│   ├── app/                     # Application code
 │   │   ├── main.py              # Entry point
-│   │   ├── schemas.py           # Modelos Pydantic
+│   │   ├── schemas.py           # Pydantic models
 │   │   ├── routes/              # Endpoints
-│   │   ├── services/            # Logica de negocio
+│   │   ├── services/            # Business logic
 │   │   ├── middleware/          # Error handlers
 │   │   └── utils/               # Logger
-│   └── tests/                   # Testes
+│   └── tests/                   # Tests
 │
-├── webapp/                      # Camada 3: Aplicação Web (Streamlit)
+├── webapp/                      # Layer 3: Web Application (Streamlit)
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   ├── app.py                   # Entry point
-│   ├── pages/                   # Paginas (predição, batch, dashboard)
-│   ├── components/              # Componentes compartilhados
-│   ├── utils/                   # Cliente da API
-│   └── tests/                   # Testes
+│   ├── pages/                   # Pages (prediction, batch, dashboard)
+│   ├── components/              # Shared components
+│   ├── utils/                   # API client
+│   └── tests/                   # Tests
 │
-├── datascience/                 # Camada 4: Jupyter Notebook (EDA)
+├── datascience/                 # Layer 4: Jupyter Notebook (EDA)
 │   ├── Dockerfile
 │   └── requirements.txt
 ```
 
 ---
 
-## Tecnologias
+## Technologies
 
-| Camada | Tecnologia |
-|--------|-----------|
-| Modelo ML | Python 3.11+, scikit-learn, pandas, numpy |
-| API | FastAPI, Uvicorn, Pydantic v2 |
-| App Web | Streamlit, Plotly, httpx |
-| Data Science | Jupyter Notebook, matplotlib, seaborn |
-| Infra | Docker, Docker Compose |
-| Testes | pytest, httpx |
+| Layer          | Technology                                |
+| -------------- | ----------------------------------------- |
+| ML Model       | Python 3.11+, scikit-learn, pandas, numpy |
+| API            | FastAPI, Uvicorn, Pydantic v2             |
+| Web App        | Streamlit, Plotly, httpx                  |
+| Data Science   | Jupyter Notebook, matplotlib, seaborn     |
+| Infrastructure | Docker, Docker Compose                    |
+| Tests          | pytest, httpx                             |
 
 ---
 
-Obrigado
+Thank you.
 Data Science Academy
