@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Entry point da API FastAPI de previsão de churn.
 
 Configura a aplicação FastAPI, incluindo:

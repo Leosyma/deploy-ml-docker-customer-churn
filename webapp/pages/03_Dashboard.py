@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Página de dashboard com métricas agregadas das predições.
 
 Exibe gráficos interativos (Plotly) e estatísticas das predições

@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Testes unitários para o cliente da API (APIClient).
 
 Estratégia de teste:

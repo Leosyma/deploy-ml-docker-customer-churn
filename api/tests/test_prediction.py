@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Testes de integração para os endpoints de predição da API.
 
 Utiliza o TestClient do FastAPI, que simula requisições HTTP sem

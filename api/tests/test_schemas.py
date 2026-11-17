@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Testes unitários para os schemas Pydantic da API.
 
 Estes testes validam que os schemas de entrada e saída funcionam

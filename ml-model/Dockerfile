@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 #
 # Dockerfile — Container de treinamento do modelo de Machine Learning
 #

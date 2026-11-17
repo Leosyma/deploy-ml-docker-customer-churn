@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Cliente HTTP para comunicação com a API de previsão de churn.
 
 Centraliza todas as chamadas HTTP para a API REST, incluindo

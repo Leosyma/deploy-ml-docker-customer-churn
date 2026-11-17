@@ -1,5 +1,3 @@
-<!-- Project Developed at Data Science Academy -->
-
 # Churn Prediction — Telecommunications
 
 Web application integrated with Machine Learning via REST API for predicting customer churn in a telecommunications company.
@@ -24,7 +22,7 @@ The system uses a Gradient Boosting model trained on the Telco Customer Churn da
 │   (EDA)     │
 └─────────────┘
      Docker
-         └─────── Docker Compose (dsaprojeto1) ───────┘
+         └─────── Docker Compose (telecom-churn) ───────┘
 ```
 
 The project follows an independent layered architecture, with each layer containerized using Docker:
@@ -84,6 +82,8 @@ Run the command below from the project root folder. Remember to open Docker Desk
 ```bash
 docker compose up --build -d
 ```
+
+On an existing installation, set `COMPOSE_PROJECT_NAME` to the project name shown by `docker compose ls` before starting the updated stack. This reuses the existing model-artifacts volume.
 
 Docker Compose will run the four services:
 
@@ -232,7 +232,7 @@ Full API documentation: [docs/07_documentacao_da_api.md](docs/documentacao_da_ap
 
 ```text
 projeto-ml-churn/
-├── docker-compose.yml           # Orchestration of the 4 services (dsaprojeto1)
+├── docker-compose.yml           # Orchestration of the 4 services (telecom-churn)
 ├── .env.example                 # Environment variable template
 ├── .gitignore
 ├── README.md

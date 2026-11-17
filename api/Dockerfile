@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 #
 # Dockerfile — Container da API REST (FastAPI)
 #

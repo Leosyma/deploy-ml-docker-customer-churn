@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Componente de sidebar compartilhado entre as páginas do webapp.
 
 Exibe informações de status da API e métricas do modelo na barra lateral.

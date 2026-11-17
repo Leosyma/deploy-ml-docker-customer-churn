@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Página de predição em lote (batch) de churn.
 
 Permite upload de arquivo CSV com dados de múltiplos clientes,

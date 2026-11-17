@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Rotas de predição da API de previsão de churn.
 
 Define os endpoints REST para predição individual, em lote,

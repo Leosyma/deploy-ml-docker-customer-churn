@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Módulo de pré-processamento de dados para o modelo de previsão de churn.
 
 Contém funções para carregamento, limpeza e transformação dos dados brutos
@@ -13,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 
-def dsa_load_data(filepath: str) -> pd.DataFrame:
+def load_data(filepath: str) -> pd.DataFrame:
     """Carrega o dataset CSV e realiza limpeza inicial.
 
     Args:
@@ -43,7 +42,7 @@ def dsa_load_data(filepath: str) -> pd.DataFrame:
     return df
 
 
-def dsa_handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
+def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     """Trata valores ausentes no dataset.
 
     Estratégia de imputação:
@@ -91,7 +90,7 @@ def dsa_handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def dsa_encode_target(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFrame:
+def encode_target(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFrame:
     """Converte a coluna alvo Churn para valores binários (1/0).
 
     Modelos de classificação do scikit-learn esperam variáveis alvo numéricas.
@@ -120,7 +119,7 @@ def dsa_encode_target(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFra
     return df
 
 
-def dsa_prepare_features(
+def prepare_features(
     df: pd.DataFrame, target_col: str = "Churn", id_col: str = "customerID"
 ) -> tuple[pd.DataFrame, pd.Series]:
     """Separa features (X) e variável alvo (y), removendo coluna de ID.

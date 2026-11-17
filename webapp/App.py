@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Entry point da aplicação web Streamlit de previsão de churn.
 
 Configura a página principal com informações do projeto e instruções de uso.

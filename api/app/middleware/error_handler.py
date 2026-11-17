@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Middleware de tratamento global de erros da API.
 
 Captura exceções não tratadas e retorna respostas padronizadas

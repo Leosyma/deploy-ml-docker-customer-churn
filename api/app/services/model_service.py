@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Serviço de carregamento e inferência do modelo de ML.
 
 Implementa o padrão Singleton para garantir que apenas uma instância

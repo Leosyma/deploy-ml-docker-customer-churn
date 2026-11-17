@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Configuração de logging estruturado em JSON para a API.
 
 Provê logger configurável via variável de ambiente LOG_LEVEL,

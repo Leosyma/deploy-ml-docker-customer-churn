@@ -1,4 +1,3 @@
-<!-- Projeto Desenvolvido na Data Science Academy -->
 # 7. Documentacao da API
 
 ## Visao Geral

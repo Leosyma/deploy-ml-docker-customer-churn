@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Módulo de feature engineering para o modelo de previsão de churn.
 
 Contém funções para construção do pipeline de pré-processamento
@@ -16,7 +15,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-def dsa_build_preprocessor(
+def build_preprocessor(
     numeric_features: list[str], categorical_features: list[str]
 ) -> ColumnTransformer:
     """Constrói o ColumnTransformer com transformações para features numéricas e categóricas.
@@ -59,7 +58,7 @@ def dsa_build_preprocessor(
     return preprocessor
 
 
-def dsa_get_feature_names(
+def get_feature_names(
     preprocessor: ColumnTransformer, X: pd.DataFrame
 ) -> list[str]:
     """Retorna os nomes das features após transformação pelo ColumnTransformer.
@@ -93,7 +92,7 @@ def dsa_get_feature_names(
     return feature_names
 
 
-def dsa_identify_feature_types(
+def identify_feature_types(
     df: pd.DataFrame,
     numeric_features: list[str] | None = None,
     categorical_features: list[str] | None = None,

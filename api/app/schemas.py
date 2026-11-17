@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Schemas Pydantic para validação de dados de entrada e saída da API.
 
 Define os modelos de request e response para os endpoints de predição

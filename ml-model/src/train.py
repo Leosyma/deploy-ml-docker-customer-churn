@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Script de treinamento do modelo de previsão de churn.
 
 Executa o pipeline completo de Machine Learning:
@@ -30,22 +29,22 @@ from sklearn.utils.class_weight import compute_sample_weight
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.data_preprocessing import (
-    dsa_encode_target,
-    dsa_handle_missing_values,
-    dsa_load_data,
-    dsa_prepare_features,
+    encode_target,
+    handle_missing_values,
+    load_data,
+    prepare_features,
 )
 from src.evaluate import (
-    dsa_evaluate_model,
-    dsa_get_feature_importance,
-    dsa_print_evaluation_report,
+    evaluate_model,
+    get_feature_importance,
+    print_evaluation_report,
 )
 from src.feature_engineering import (
-    dsa_build_preprocessor,
-    dsa_get_feature_names,
-    dsa_identify_feature_types,
+    build_preprocessor,
+    get_feature_names,
+    identify_feature_types,
 )
-def dsa_load_config(config_path: str) -> dict:
+def load_config(config_path: str) -> dict:
     """Carrega configurações do modelo a partir de arquivo YAML.
 
     Usar arquivo de configuração externo permite alterar hiperparâmetros
@@ -61,7 +60,7 @@ def dsa_load_config(config_path: str) -> dict:
         return yaml.safe_load(f)
 
 
-def dsa_train_model() -> None:
+def train_model() -> None:
     """Executa o pipeline completo de treinamento do modelo."""
 
     # Determina caminhos base a partir da localização deste script
@@ -75,12 +74,12 @@ def dsa_train_model() -> None:
     # -------------------------------------------------------------------------
     # Etapa 1: Carregamento dos dados
     # -------------------------------------------------------------------------
-    config = dsa_load_config(config_path)
+    config = load_config(config_path)
     print(f"\nConfiguração carregada de: {config_path}")
 
     data_path = os.path.join(base_dir, config["data"]["raw_path"])
     print(f"Carregando dados de: {data_path}")
-    df = dsa_load_data(data_path)
+    df = load_data(data_path)
 
     print(f"Shape dos dados: {df.shape}")
 
@@ -89,11 +88,11 @@ def dsa_train_model() -> None:
     # Trata valores ausentes e converte a variável alvo para formato numérico.
     # -------------------------------------------------------------------------
     print("\n--- Pré-processamento ---")
-    df = dsa_handle_missing_values(df)
-    df = dsa_encode_target(df, config["data"]["target_column"])
+    df = handle_missing_values(df)
+    df = encode_target(df, config["data"]["target_column"])
 
     # Separa features (X) e variável alvo (y)
-    X, y = dsa_prepare_features(
+    X, y = prepare_features(
         df,
         target_col=config["data"]["target_column"],
         id_col=config["features"]["id_column"],
@@ -106,7 +105,7 @@ def dsa_train_model() -> None:
     # Etapa 3: Feature engineering
     # Identifica tipos de features e prepara o ColumnTransformer.
     # -------------------------------------------------------------------------
-    numeric_features, categorical_features = dsa_identify_feature_types(
+    numeric_features, categorical_features = identify_feature_types(
         X,
         numeric_features=config["features"]["numeric"],
         categorical_features=config["features"]["categorical"],
@@ -138,7 +137,7 @@ def dsa_train_model() -> None:
     # tanto no treino quanto na inferência (evita data leakage).
     # -------------------------------------------------------------------------
     print("\n--- Treinamento ---")
-    preprocessor = dsa_build_preprocessor(numeric_features, categorical_features)
+    preprocessor = build_preprocessor(numeric_features, categorical_features)
     model_params = config["model"]["params"]
 
     pipeline = Pipeline(
@@ -169,15 +168,15 @@ def dsa_train_model() -> None:
     # métricas refletem a capacidade de generalização do modelo.
     # -------------------------------------------------------------------------
     print("\n--- Avaliação ---")
-    metrics = dsa_evaluate_model(pipeline, X_test, y_test)
+    metrics = evaluate_model(pipeline, X_test, y_test)
 
     # Extrai feature importance do modelo treinado
     fitted_preprocessor = pipeline.named_steps["preprocessor"]
-    feature_names = dsa_get_feature_names(fitted_preprocessor, X_train)
-    feature_importance = dsa_get_feature_importance(pipeline, feature_names)
+    feature_names = get_feature_names(fitted_preprocessor, X_train)
+    feature_importance = get_feature_importance(pipeline, feature_names)
 
     y_pred = pipeline.predict(X_test)
-    dsa_print_evaluation_report(metrics, feature_importance, y_test, y_pred)
+    print_evaluation_report(metrics, feature_importance, y_test, y_pred)
 
     # -------------------------------------------------------------------------
     # Etapa 7: Serialização do modelo (persistência)
@@ -218,4 +217,4 @@ def dsa_train_model() -> None:
 
 
 if __name__ == "__main__":
-    dsa_train_model()
+    train_model()

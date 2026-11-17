@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Módulo de avaliação do modelo de previsão de churn.
 
 Contém funções para cálculo de métricas de desempenho e
@@ -30,7 +29,7 @@ from sklearn.metrics import (
 from sklearn.pipeline import Pipeline
 
 
-def dsa_evaluate_model(
+def evaluate_model(
     model: Pipeline, X_test: pd.DataFrame, y_test: pd.Series
 ) -> dict[str, float]:
     """Avalia o modelo no conjunto de teste e retorna métricas.
@@ -61,7 +60,7 @@ def dsa_evaluate_model(
     return metrics
 
 
-def dsa_get_feature_importance(
+def get_feature_importance(
     model: Pipeline, feature_names: list[str]
 ) -> list[dict[str, float | str]]:
     """Retorna a importância das features ordenada de forma decrescente.
@@ -101,7 +100,7 @@ def dsa_get_feature_importance(
     return feature_importance
 
 
-def dsa_print_evaluation_report(
+def print_evaluation_report(
     metrics: dict[str, float],
     feature_importance: list[dict[str, float | str]],
     y_test: pd.Series | np.ndarray,

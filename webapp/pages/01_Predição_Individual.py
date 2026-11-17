@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Página de predição individual de churn.
 
 Exibe um formulário com os 19 campos do dataset para entrada de dados

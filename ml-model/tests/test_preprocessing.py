@@ -1,4 +1,3 @@
-# Projeto Desenvolvido na Data Science Academy
 """Testes unitários para os módulos de pré-processamento e feature engineering.
 
 Organização dos testes:
@@ -23,15 +22,15 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.data_preprocessing import (
-    dsa_encode_target,
-    dsa_handle_missing_values,
-    dsa_load_data,
-    dsa_prepare_features,
+    encode_target,
+    handle_missing_values,
+    load_data,
+    prepare_features,
 )
 from src.feature_engineering import (
-    dsa_build_preprocessor,
-    dsa_get_feature_names,
-    dsa_identify_feature_types,
+    build_preprocessor,
+    get_feature_names,
+    identify_feature_types,
 )
 
 # ---------------------------------------------------------------------------
@@ -99,14 +98,14 @@ class TestLoadData:
         """Testa carregamento de CSV válido."""
         filepath = str(tmp_path / "test.csv")
         sample_df.to_csv(filepath, index=False)
-        result = dsa_load_data(filepath)
+        result = load_data(filepath)
         assert len(result) == 3
         assert "customerID" in result.columns
 
     def test_load_data_file_not_found(self) -> None:
         """Testa que FileNotFoundError é lançado para arquivo inexistente."""
         with pytest.raises(FileNotFoundError):
-            dsa_load_data("arquivo_inexistente.csv")
+            load_data("arquivo_inexistente.csv")
 
     def test_load_data_removes_duplicates(
         self, tmp_path: object, sample_df: pd.DataFrame
@@ -116,7 +115,7 @@ class TestLoadData:
         df_dup = pd.concat([sample_df, sample_df.iloc[[0]]], ignore_index=True)
         filepath = str(tmp_path / "test_dup.csv")
         df_dup.to_csv(filepath, index=False)
-        result = dsa_load_data(filepath)
+        result = load_data(filepath)
         assert len(result) == 3
 
 
@@ -131,21 +130,21 @@ class TestHandleMissingValues:
     def test_handle_total_charges_spaces(self, sample_df: pd.DataFrame) -> None:
         """Testa tratamento de espaços em TotalCharges (caso real do dataset)."""
         sample_df.loc[0, "TotalCharges"] = " "
-        result = dsa_handle_missing_values(sample_df)
+        result = handle_missing_values(sample_df)
         assert pd.notna(result["TotalCharges"].iloc[0])
         assert isinstance(result["TotalCharges"].iloc[0], float)
 
     def test_handle_missing_categorical(self, sample_df: pd.DataFrame) -> None:
         """Testa preenchimento de valores ausentes em categóricas com a moda."""
         sample_df.loc[0, "gender"] = np.nan
-        result = dsa_handle_missing_values(sample_df)
+        result = handle_missing_values(sample_df)
         assert pd.notna(result["gender"].iloc[0])
 
     def test_no_missing_after_treatment(self, sample_df: pd.DataFrame) -> None:
         """Testa que não restam valores ausentes após tratamento completo."""
         sample_df.loc[0, "TotalCharges"] = " "
         sample_df.loc[1, "gender"] = np.nan
-        result = dsa_handle_missing_values(sample_df)
+        result = handle_missing_values(sample_df)
         assert result.isna().sum().sum() == 0
 
 
@@ -159,17 +158,17 @@ class TestEncodeTarget:
 
     def test_encode_yes_no(self, sample_df: pd.DataFrame) -> None:
         """Testa conversão de Yes/No para 1/0."""
-        result = dsa_encode_target(sample_df)
+        result = encode_target(sample_df)
         assert set(result["Churn"].unique()) == {0, 1}
 
     def test_encode_missing_column(self, sample_df: pd.DataFrame) -> None:
         """Testa que KeyError é lançado quando a coluna alvo não existe."""
         with pytest.raises(KeyError):
-            dsa_encode_target(sample_df, target_col="NonExistent")
+            encode_target(sample_df, target_col="NonExistent")
 
     def test_encode_preserves_other_columns(self, sample_df: pd.DataFrame) -> None:
         """Testa que o encoding não altera outras colunas do DataFrame."""
-        result = dsa_encode_target(sample_df)
+        result = encode_target(sample_df)
         assert result["gender"].tolist() == sample_df["gender"].tolist()
 
 
@@ -183,14 +182,14 @@ class TestPrepareFeatures:
 
     def test_removes_id_column(self, sample_df: pd.DataFrame) -> None:
         """Testa que a coluna customerID é removida das features."""
-        sample_df = dsa_encode_target(sample_df)
-        X, y = dsa_prepare_features(sample_df)
+        sample_df = encode_target(sample_df)
+        X, y = prepare_features(sample_df)
         assert "customerID" not in X.columns
 
     def test_target_separated(self, sample_df: pd.DataFrame) -> None:
         """Testa que X não contém a coluna alvo e y tem o mesmo tamanho."""
-        sample_df = dsa_encode_target(sample_df)
-        X, y = dsa_prepare_features(sample_df)
+        sample_df = encode_target(sample_df)
+        X, y = prepare_features(sample_df)
         assert "Churn" not in X.columns
         assert len(y) == len(X)
 
@@ -203,9 +202,9 @@ class TestPrepareFeatures:
 class TestFeatureEngineering:
     """Testes para funções de feature engineering (ColumnTransformer)."""
 
-    def test_dsa_build_preprocessor(self) -> None:
+    def test_build_preprocessor(self) -> None:
         """Testa que o ColumnTransformer é criado sem erros."""
-        preprocessor = dsa_build_preprocessor(
+        preprocessor = build_preprocessor(
             numeric_features=["tenure", "MonthlyCharges"],
             categorical_features=["gender", "Contract"],
         )
@@ -213,43 +212,43 @@ class TestFeatureEngineering:
 
     def test_preprocessor_transforms_data(self, sample_df: pd.DataFrame) -> None:
         """Testa que o preprocessor transforma dados mantendo o número de linhas."""
-        sample_df = dsa_handle_missing_values(sample_df)
-        sample_df = dsa_encode_target(sample_df)
-        X, y = dsa_prepare_features(sample_df)
+        sample_df = handle_missing_values(sample_df)
+        sample_df = encode_target(sample_df)
+        X, y = prepare_features(sample_df)
 
         numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
         categorical_features = [
             c for c in X.columns if c not in numeric_features
         ]
 
-        preprocessor = dsa_build_preprocessor(numeric_features, categorical_features)
+        preprocessor = build_preprocessor(numeric_features, categorical_features)
         X_transformed = preprocessor.fit_transform(X)
         assert X_transformed.shape[0] == len(X)
 
-    def test_dsa_get_feature_names(self, sample_df: pd.DataFrame) -> None:
+    def test_get_feature_names(self, sample_df: pd.DataFrame) -> None:
         """Testa que os nomes das features transformadas são recuperados."""
-        sample_df = dsa_handle_missing_values(sample_df)
-        sample_df = dsa_encode_target(sample_df)
-        X, y = dsa_prepare_features(sample_df)
+        sample_df = handle_missing_values(sample_df)
+        sample_df = encode_target(sample_df)
+        X, y = prepare_features(sample_df)
 
         numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
         categorical_features = [
             c for c in X.columns if c not in numeric_features
         ]
 
-        preprocessor = dsa_build_preprocessor(numeric_features, categorical_features)
+        preprocessor = build_preprocessor(numeric_features, categorical_features)
         preprocessor.fit(X)
-        names = dsa_get_feature_names(preprocessor, X)
+        names = get_feature_names(preprocessor, X)
         assert len(names) > 0
         assert "tenure" in names
 
-    def test_dsa_identify_feature_types(self, sample_df: pd.DataFrame) -> None:
+    def test_identify_feature_types(self, sample_df: pd.DataFrame) -> None:
         """Testa identificação automática de tipos de features."""
-        sample_df = dsa_handle_missing_values(sample_df)
-        sample_df = dsa_encode_target(sample_df)
-        X, y = dsa_prepare_features(sample_df)
+        sample_df = handle_missing_values(sample_df)
+        sample_df = encode_target(sample_df)
+        X, y = prepare_features(sample_df)
 
-        numeric, categorical = dsa_identify_feature_types(X)
+        numeric, categorical = identify_feature_types(X)
         assert "tenure" in numeric or "tenure" in categorical
         assert len(numeric) + len(categorical) > 0
 
@@ -272,9 +271,9 @@ class TestFullPipeline:
         from sklearn.model_selection import train_test_split
         from sklearn.pipeline import Pipeline
 
-        df = dsa_handle_missing_values(integration_df)
-        df = dsa_encode_target(df)
-        X, y = dsa_prepare_features(df)
+        df = handle_missing_values(integration_df)
+        df = encode_target(df)
+        X, y = prepare_features(df)
 
         numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
         categorical_features = [
@@ -285,7 +284,7 @@ class TestFullPipeline:
             X, y, test_size=0.2, random_state=42, stratify=y
         )
 
-        preprocessor = dsa_build_preprocessor(numeric_features, categorical_features)
+        preprocessor = build_preprocessor(numeric_features, categorical_features)
         pipeline = Pipeline(
             [
                 ("preprocessor", preprocessor),
@@ -311,9 +310,9 @@ class TestFullPipeline:
         from sklearn.model_selection import train_test_split
         from sklearn.pipeline import Pipeline
 
-        df = dsa_handle_missing_values(integration_df)
-        df = dsa_encode_target(df)
-        X, y = dsa_prepare_features(df)
+        df = handle_missing_values(integration_df)
+        df = encode_target(df)
+        X, y = prepare_features(df)
 
         numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
         categorical_features = [
@@ -324,7 +323,7 @@ class TestFullPipeline:
             X, y, test_size=0.2, random_state=42, stratify=y
         )
 
-        preprocessor = dsa_build_preprocessor(numeric_features, categorical_features)
+        preprocessor = build_preprocessor(numeric_features, categorical_features)
         pipeline = Pipeline(
             [
                 ("preprocessor", preprocessor),
