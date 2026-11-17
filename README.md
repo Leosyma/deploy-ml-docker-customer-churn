@@ -61,7 +61,7 @@ cd project1_folder_path
 
 ### Step 3 — Configure Environment Variables (Optional)
 
-The `.env` file contains default values and does not need to be changed for local execution:
+For local overrides, copy `.env.example` to `.env`. The template contains these non-secret defaults:
 
 ```env
 MODEL_PATH=/app/models/churn_model.joblib
@@ -285,8 +285,3 @@ projeto-ml-churn/
 | Data Science   | Jupyter Notebook, matplotlib, seaborn     |
 | Infrastructure | Docker, Docker Compose                    |
 | Tests          | pytest, httpx                             |
-
----
-
-Thank you.
-Data Science Academy

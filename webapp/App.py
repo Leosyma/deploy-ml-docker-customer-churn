@@ -42,8 +42,8 @@ def main() -> None:
     # Banner customizado com HTML (substitui o header padrão do Streamlit)
     st.markdown(
         '<div class="custom-banner">'
-        "<h1>Data Science Academy - Projeto 1</h1>"
-        "<p>Engenharia de Software Para Aplicação Web Integrada a Machine Learning via API</p>"
+        "<h1>Previsão de churn</h1>"
+        "<p>Clientes de telecomunicações</p>"
         "</div>",
         unsafe_allow_html=True,
     )

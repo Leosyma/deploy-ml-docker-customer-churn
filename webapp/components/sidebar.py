@@ -64,12 +64,4 @@ def render_sidebar() -> APIClient:
         except Exception:
             st.caption("Informações indisponíveis.")
 
-        st.divider()
-
-        # --- Seção 3: Informações de suporte ---
-        st.info(
-            "No caso de dúvidas entre em contato com o Suporte DSA: "
-            "suporte@datascienceacademy.com.br"
-        )
-
     return api_client
